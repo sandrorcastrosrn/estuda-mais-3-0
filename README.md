@@ -50,3 +50,7 @@ Padronização SVG no catálogo e referências de capítulos/desempenho. Adminis
 ### Validação integrada — 17/12/2026
 
 Responsável confirmou 14/14 testes aprovados: login, cinco disciplinas, ícones de capítulos/simulados/desempenho/ambientes, capítulo piloto de Física, simulação, cartões, exercícios, resultado, revisão, conteúdos anteriores e portal/saída. Validação restrita às funcionalidades testadas; administração, persistência individual, banco geral e vínculo responsável-estudante continuam pendentes. Não autoriza publicação oficial.
+
+## Ampliação de Geografia — versão experimental 3.0 (20/12/2026)
+
+Dois ambientes de estudo em `geografia/estudo.html?cap=1` e `?cap=2`, com 8 aulas, 16 cartões didáticos e 10 exercícios de correção imediata por capítulo, exemplos, resumos, diagramas, atividades discursivas e apostila imprimível. O treino não grava resultados nos simulados; banco original de 65 questões, chaves `geo-rec-0/1/2` e revisão preservados. A aprendizagem integrada oferece acesso direto aos ambientes estáticos; não modifica dados do Supabase. Publicação restrita ao repositório experimental separado `estuda-mais-3-0`, sem alterar a versão oficial 2.0.
