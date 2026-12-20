@@ -257,7 +257,7 @@ function disciplina(id) {
   function capitulo(id,i) {
   const meta = catalogoCapitulo(id,i);
   if(!meta)return disciplina(id);
-  if(meta.rota){window.location.href=meta.rota;return;}
+  if(meta.rota){window.location.href=meta.rotaEstudo||meta.rota;return;}
 const d = disciplinas[id];
 mostrar(`
     <button onclick="disciplina('${id}')">← Voltar</button>
@@ -300,7 +300,7 @@ function biblioteca() {
         <article class="card ${id}">
           <h3>${d.icone} ${d.nome}</h3>
           <p>Apostilas, resumos e atividades.</p>
-          <span class="etiqueta pendente">Em preparação</span>
+          ${id==='geografia'?'<span class="etiqueta">Disponível para estudo</span>':'<span class="etiqueta pendente">Em preparação</span>'}
           <p><button onclick="disciplina('${id}')">Ver capítulos</button></p>
         </article>
       `).join("")}
@@ -308,7 +308,7 @@ function biblioteca() {
   `);
 }
 
-function simChapterLink(id,i){return catalogoCapitulo(id,i)?.rota;}
+function simChapterLink(id,i){const c=catalogoCapitulo(id,i);return c?.rota?c.rota+(c.simulado?.ancora||'#simulado'):null;}
 function simulados() {
   mostrar(`
     <button onclick="inicio()">← Início</button>
@@ -320,7 +320,7 @@ function simulados() {
         <article class="capitulo">
           <h3>${d.icone} ${c}</h3>
           <p>${catalogoCapitulo(id,i)?.simulado?.questoes||20} questões • 3 alternativas</p>
-          ${simChapterLink(id,i)?'<span class="etiqueta">Disponível</span><p><a href="'+simChapterLink(id,i)+'#simulado">Acessar simulado</a></p>':'<span class="etiqueta pendente">Em preparação</span>'}
+          ${simChapterLink(id,i)?'<span class="etiqueta">Disponível</span><p><a href="'+simChapterLink(id,i)+'">Acessar simulado</a></p>':'<span class="etiqueta pendente">Em preparação</span>'}
         </article>
       `).join("")}
     `).join("")}
